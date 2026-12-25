@@ -74,7 +74,7 @@ cargo test --manifest-path SRC/Cargo.toml        # handle_job on an in-memory 44
 SRC/probe_job.sh                                 # live: one probe job to the running worker, PASS on its answer
 ```
 
-The worker links `apk-plugin-runner` and `apkaudio-contracts` from APK.plugin.SDK by tag (`sdk-v0.9`), like the THICK plugins; the image patches them (and the engine) back to the checkout's copies with `--config`, as the broker image does for SQL.
+The worker links `apk-plugin-runner` and `apkaudio-contracts` from APK.plugin.SDK by tag (`sdk-v2.5`), like the THICK plugins; the image patches them (and the engine) back to the checkout's copies with `--config`, as the broker image does for SQL.
 
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: none of its own — `display.json` registers it as a `rust` execution engine (`autostart: false`); it is reached through the Scanalyzer app (`SCANALYZER_SUITE/SCANALYZER.Like.audio`)
@@ -146,3 +146,10 @@ Plans for this app live only in the monorepo roadmap: `Documentation/🛣Roadmap
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Documentation
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
