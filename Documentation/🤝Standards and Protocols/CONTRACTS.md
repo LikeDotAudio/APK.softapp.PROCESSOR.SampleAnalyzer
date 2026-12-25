@@ -41,3 +41,14 @@ UCS data: `apk-ucs-bundle` by commit, or `APK_UCS_DIR` (`build.rs:30-43`). Regio
 
 ## External standards
 UCS (Universal Category System) classification; decoders `hound` and `symphonia`; loudness `ebur128`.
+
+## Additions: build variables, probe script, example programs
+
+| Contract | Detail | Kept at |
+|---|---|---|
+| `DEP_EXTRACTOR_ENGINE_SRC_DIR` | build time: cargo sets it from `links = "extractor_engine"` of the dependency; the build stops without it | `SRC/core/build.rs:47-52` |
+| `DEP_APK_UCS_DIR` | build time: the same way, from `apk-ucs-bundle`; `APK_UCS_DIR` wins | `SRC/core/build.rs:35-45` |
+| `probe_job.sh` | sends one job and reads the answer; reads `MQTT_HOST`, `MQTT_PORT`, `TIMEOUT` (30), `APK_MQTT_USERNAME`, `APK_MQTT_PASSWORD`; exit 2 = no answer | `SRC/probe_job.sh:9-39` |
+| `ucs_rescore <dir> [--top N] [--csv out.csv] [--fix-folder]` | example program | `SRC/core/examples/ucs_rescore.rs:38-50` |
+| `ucs_scorecard <music-dir> <sfx-dir>` | example program | `SRC/core/examples/ucs_scorecard.rs:18`, `:96` |
+| `display.json` | softapp declaration: id `SampleAnalyzer_Engine`, `entry` `SRC/core/Cargo.toml`, requires plugin `sample_analyzer` and service `broker` | `display.json` |
